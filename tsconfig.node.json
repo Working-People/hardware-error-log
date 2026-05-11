@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "composite": false,
+    "jsx": "preserve"
+  },
+  "include": ["electron.vite.config.ts"]
+}

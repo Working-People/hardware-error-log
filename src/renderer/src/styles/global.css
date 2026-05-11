@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+:root {
+  --pixel-bg: #1a1a2e;
+  --pixel-panel: #16213e;
+  --pixel-border: #0f3460;
+  --pixel-accent: #e94560;
+  --pixel-gold: #f1c40f;
+  --pixel-green: #2ecc71;
+  --pixel-text: #ecf0f1;
+  --pixel-muted: #95a5a6;
+  --pixel-font: 'VT323', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--pixel-bg);
+  color: var(--pixel-text);
+  font-family: var(--pixel-font);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 0.5rem;
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+button {
+  font-family: var(--pixel-font);
+  cursor: pointer;
+  border: 2px solid var(--pixel-border);
+  background: var(--pixel-panel);
+  color: var(--pixel-text);
+  padding: 6px 14px;
+  font-size: 18px;
+  transition: all 0.1s;
+  image-rendering: pixelated;
+}
+
+button:hover {
+  background: var(--pixel-border);
+  border-color: var(--pixel-accent);
+}
+
+button:active {
+  transform: translateY(2px);
+}
+
+button.primary {
+  background: var(--pixel-accent);
+  border-color: var(--pixel-accent);
+  color: #fff;
+}
+
+button.primary:hover {
+  background: #c0392b;
+}
+
+input, textarea, select {
+  font-family: var(--pixel-font);
+  background: var(--pixel-bg);
+  color: var(--pixel-text);
+  border: 2px solid var(--pixel-border);
+  padding: 6px 10px;
+  font-size: 18px;
+  outline: none;
+  width: 100%;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--pixel-accent);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+a {
+  color: var(--pixel-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.pixel-card {
+  background: var(--pixel-panel);
+  border: 3px solid var(--pixel-border);
+  padding: 16px;
+  image-rendering: pixelated;
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+}
+
+.pixel-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 2px solid var(--pixel-border);
+  background: var(--pixel-bg);
+  font-size: 16px;
+  margin-right: 6px;
+  margin-bottom: 4px;
+}
+
+.pixel-badge.learned {
+  border-color: var(--pixel-green);
+  color: var(--pixel-green);
+}
+
+.pixel-badge.critical {
+  border-color: var(--pixel-accent);
+  color: var(--pixel-accent);
+}
+
+.pixel-badge.high {
+  border-color: #e67e22;
+  color: #e67e22;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: var(--pixel-bg);
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--pixel-border);
+  border: 1px solid var(--pixel-bg);
+}
+
+/* Game HUD */
+.game-hud {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* XP Bar */
+.xp-bar {
+  width: 100%;
+  height: 12px;
+  background: var(--pixel-bg);
+  border: 2px solid var(--pixel-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.xp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pixel-accent), var(--pixel-gold));
+  transition: width 0.3s ease;
+}
+
+/* Level Nodes */
+.level-node {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  border: 3px solid var(--pixel-border);
+  background: var(--pixel-panel);
+  cursor: pointer;
+  transition: all 0.1s;
+  image-rendering: pixelated;
+  min-width: 120px;
+  position: relative;
+}
+
+.level-node:hover {
+  border-color: var(--pixel-accent);
+  transform: translateY(-2px);
+}
+
+.level-node:active {
+  transform: translateY(0);
+}
+
+.level-node.new {
+  border-color: var(--pixel-muted);
+}
+
+.level-node.located {
+  border-color: #3498db;
+}
+
+.level-node.fixed {
+  border-color: var(--pixel-gold);
+}
+
+.level-node.learned {
+  border-color: var(--pixel-green);
+  background: #0f2e18;
+}
+
+/* Quest Panel */
+.quest-panel {
+  background: var(--pixel-panel);
+  border: 3px solid var(--pixel-border);
+  padding: 16px;
+}
+
+.quest-panel .quest-title {
+  color: var(--pixel-gold);
+  font-size: 20px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.quest-panel .quest-xp {
+  color: var(--pixel-accent);
+  font-size: 18px;
+}
+
+.quest-panel .quest-hint {
+  color: var(--pixel-muted);
+  font-size: 16px;
+  margin-top: 6px;
+}
+
+/* CLEAR Stamp */
+.clear-stamp {
+  display: inline-block;
+  background: var(--pixel-green);
+  color: #000;
+  font-size: 12px;
+  padding: 2px 8px;
+  border: 2px solid var(--pixel-border);
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* XP Pop feedback */
+.xp-pop {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--pixel-gold);
+  color: #000;
+  font-size: 24px;
+  padding: 8px 20px;
+  border: 3px solid var(--pixel-border);
+  z-index: 1000;
+  animation: xpPopFade 2s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes xpPopFade {
+  0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  30% { opacity: 1; transform: translateX(-50%) translateY(-10px); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-40px); }
+}
